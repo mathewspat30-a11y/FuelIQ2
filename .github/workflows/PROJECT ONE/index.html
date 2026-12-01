@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a27">
+    <meta name="description" content="FuelIQ helps fleet teams track fuel, understand vehicle efficiency, and manage operating costs with confidence.">
+    <title>FuelIQ | Fuel clarity for every fleet</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+</head>
+<body>
+    <main class="auth-page" id="auth-screen">
+        <section class="auth-story" aria-labelledby="hero-title">
+            <header class="auth-brand-row">
+                <a class="auth-brand" href="/" aria-label="FuelIQ home">
+                    <span class="auth-brand-mark" aria-hidden="true">F</span>
+                    <span>Fuel<span>IQ</span></span>
+                </a>
+                <span class="auth-top-note">FLEET FUEL, MADE CLEAR</span>
+            </header>
+
+            <div class="auth-story-content">
+                <p class="auth-eyebrow"><span aria-hidden="true"></span> A calmer way to run your fleet</p>
+                <h1 id="hero-title">Every litre has a story.<br><em>Know yours.</em></h1>
+                <p class="auth-intro">FuelIQ brings your vehicles, fuel records and real-world efficiency into one clear workspace, so you can make every trip count.</p>
+
+                <div class="auth-feature-list">
+                    <div class="auth-feature">
+                        <span class="auth-feature-icon" aria-hidden="true">01</span>
+                        <span><strong>See where fuel goes</strong><small>Keep purchases, prices and odometer readings together.</small></span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="auth-feature-icon" aria-hidden="true">02</span>
+                        <span><strong>Understand your fleet</strong><small>Compare vehicle efficiency using your actual records.</small></span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="auth-feature-icon" aria-hidden="true">03</span>
+                        <span><strong>Stay in control</strong><small>One private workspace for your fleet operations.</small></span>
+                    </div>
+                </div>
+
+                <div class="auth-preview" aria-label="FuelIQ fleet summary preview">
+                    <div class="auth-preview-top">
+                        <span><i aria-hidden="true"></i> FLEET SNAPSHOT</span>
+                        <span>YOUR DATA, AT A GLANCE</span>
+                    </div>
+                    <div class="auth-preview-metrics">
+                        <div><small>FUEL TRACKED</small><strong>Every fill-up</strong></div>
+                        <div><small>EFFICIENCY</small><strong>Full-tank based</strong></div>
+                        <div class="auth-sparkline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+            </div>
+            <footer class="auth-story-footer">
+                <span>Built for better fleet decisions.</span>
+                <span>FuelIQ <b>·</b> Fleet operations</span>
+            </footer>
+        </section>
+
+        <section class="auth-panel" aria-labelledby="auth-title">
+            <div class="auth-form-wrap">
+                <div class="auth-mobile-brand">
+                    <span class="auth-brand-mark" aria-hidden="true">F</span>
+                    <span>Fuel<span>IQ</span></span>
+                </div>
+                <p class="auth-form-kicker" id="auth-kicker">GET STARTED</p>
+                <h2 id="auth-title">Create your workspace</h2>
+                <p class="auth-form-description" id="auth-description">Start with a clearer picture of your fleet.</p>
+
+                <form id="signup-form" class="auth-form">
+                    <label for="signup-name">Your name</label>
+                    <input id="signup-name" name="full_name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" maxlength="120" required>
+                    <label for="signup-company">Company or fleet name</label>
+                    <input id="signup-company" name="company_name" type="text" autocomplete="organization" placeholder="e.g. Northstar Logistics" maxlength="160" required>
+                    <label for="signup-email">Work email</label>
+                    <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+                    <label for="signup-password">Password</label>
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" maxlength="128" required>
+                    <button class="auth-submit" type="submit">Create your account <span aria-hidden="true">→</span></button>
+                </form>
+
+                <form id="login-form" class="auth-form" hidden>
+                    <label for="login-email">Work email</label>
+                    <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required>
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" maxlength="128" required>
+                    <button class="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+                <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+                <div id="google-button" class="google-button-wrap">
+                    <button class="google-fallback" id="google-unavailable" type="button" disabled>
+                        <span class="google-g" aria-hidden="true">G</span>
+                        <span>Google sign-in setup required</span>
+                    </button>
+                </div>
+
+                <p class="auth-switch"><span id="auth-switch-copy">Already have an account?</span> <button type="button" id="auth-switch">Sign in</button></p>
+                <p class="auth-privacy">Your fleet workspace is private to your account.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="app-shell" id="app-shell" hidden>
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="FuelIQ overview">
+                <span class="brand-mark" aria-hidden="true">FQ</span>
+                <span>
+                    <span class="brand-name">FuelIQ</span>
+                    <span class="brand-tagline">Intelligent Fleet Operations</span>
+                </span>
+            </a>
+            <nav class="sidebar-nav" aria-label="Workspace">
+                <p class="nav-heading">Workspace</p>
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="#dashboard" data-view-link="dashboard" aria-current="page">Overview</a></li>
+                    <li><a class="nav-link" href="#vehicles" data-view-link="vehicles">Vehicles</a></li>
+                    <li><a class="nav-link" href="#drivers" data-view-link="drivers">Drivers</a></li>
+                    <li><a class="nav-link" href="#trips" data-view-link="trips">Trips</a></li>
+                    <li><a class="nav-link" href="#fuel" data-view-link="fuel">Fuel records</a></li>
+                    <li><a class="nav-link" href="#analytics" data-view-link="analytics">Analytics</a></li>
+                    <li><a class="nav-link" href="#calculator" data-view-link="calculator">Fuel calculator</a></li>
+                </ul>
+                <p class="nav-heading">Fleet operations</p>
+                <ul class="nav-list planned-nav" aria-label="Planned modules">
+                    <li><span class="nav-planned">Maintenance <span>Planned</span></span></li>
+                    <li><span class="nav-planned">Reports <span>Planned</span></span></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <strong id="sidebar-user-name">Your fleet workspace</strong>
+                Private to your account
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="topbar">
+                <span class="breadcrumb" id="breadcrumb">Workspace / Overview</span>
+                <div class="topbar-actions">
+                    <span class="environment-label" id="api-status" role="status" aria-live="polite">Connecting to database…</span>
+                    <button class="signout-button" id="signout-button" type="button">Sign out</button>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="view" id="dashboard-view" aria-labelledby="dashboard-title">
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Operations</p>
+                            <h1 id="dashboard-title">Fleet overview</h1>
+                            <p class="page-description">Fuel use, vehicle efficiency and recent purchase activity. Updates every 30 seconds.</p>
+                        </div>
+                        <p class="data-notice">Dashboard values come from saved purchases. Efficiency requires consecutive full-tank odometer readings.</p>
+                    </div>
+
+                    <p class="connection-message" id="dashboard-error" role="alert" hidden></p>
+
+                    <div class="filters" aria-label="Dashboard filters">
+                        <div class="filter-field">
+                            <label for="period-filter">Reporting period</label>
+                            <select id="period-filter">
+                                <option value="30">Last 30 days</option>
+                                <option value="90" selected>Last 90 days</option>
+                                <option value="365">Last 12 months</option>
+                            </select>
+                        </div>
+                        <div class="filter-field">
+                            <label for="vehicle-filter">Vehicle</label>
+                            <select id="vehicle-filter">
+                                <option value="all">All vehicles</option>
+                            </select>
+                        </div>
+                        <p class="filter-summary" id="filter-note">Waiting for database</p>
+                    </div>
+
+                    <p class="section-label">Fleet summary</p>
+                    <section class="stat-grid" aria-label="Fleet key performance indicators">
+                        <article class="stat-card">
+                            <span class="stat-label">Registered vehicles</span>
+                            <div class="stat-value" id="vehicles-total">—</div>
+                            <p class="stat-foot">In this company</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Active vehicles</span>
+                            <div class="stat-value" id="vehicles-active">—</div>
+                            <p class="stat-foot">Available for operation</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Fuel purchased</span>
+                            <div class="stat-value" id="fuel-total">—</div>
+                            <p class="stat-foot">Litres · selected period</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Fuel expenditure</span>
+                            <div class="stat-value" id="spend-total">—</div>
+                            <p class="stat-foot" id="spend-foot">Selected period</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Average efficiency</span>
+                            <div class="stat-value" id="efficiency-total">—</div>
+                            <p class="stat-foot">Full-tank records only</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Drivers</span>
+                            <div class="stat-value" id="drivers-total">—</div>
+                            <p class="stat-foot">Registered in this fleet</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Trips logged</span>
+                            <div class="stat-value" id="trips-total">—</div>
+                            <p class="stat-foot" id="trip-distance-foot">Selected period</p>
+                        </article>
+                    </section>
+
+                    <div class="dashboard-grid">
+                        <section class="panel" aria-labelledby="spend-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="spend-heading">Fuel expenditure by month</h2>
+                                    <p class="panel-subtitle">Saved purchase amounts</p>
+                                </div>
+                                <span class="panel-unit" id="spend-currency">—</span>
+                            </div>
+                            <div class="chart-area" id="spend-chart" role="img" aria-label="Monthly fuel expenditure chart"></div>
+                        </section>
+                        <section class="panel" aria-labelledby="volume-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="volume-heading">Fuel volume by month</h2>
+                                    <p class="panel-subtitle">Litres purchased across selected vehicles</p>
+                                </div>
+                                <span class="panel-unit">Litres</span>
+                            </div>
+                            <div class="chart-area" id="volume-chart" role="img" aria-label="Monthly fuel volume chart"></div>
+                        </section>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel" aria-labelledby="efficiency-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="efficiency-heading">Vehicle efficiency</h2>
+                                    <p class="panel-subtitle">Calculated between full-tank readings</p>
+                                </div>
+                                <span class="panel-unit">km/L</span>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Vehicle</th>
+                                            <th scope="col">Driver</th>
+                                            <th scope="col" class="numeric">Efficiency</th>
+                                            <th scope="col">Vs. company avg.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="efficiency-list">
+                                        <tr><td class="empty-cell" colspan="4">Loading records…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="panel" aria-labelledby="attention-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="attention-heading">Items for review</h2>
+                                    <p class="panel-subtitle">Vehicle status and measured efficiency checks</p>
+                                </div>
+                            </div>
+                            <ul class="review-list" id="attention-list">
+                                <li class="review-row"><span class="review-reason">Loading records…</span></li>
+                            </ul>
+                            <p class="panel-note">Vehicle status and company-wide efficiency checks.</p>
+                        </section>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="panel" aria-labelledby="forecast-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="forecast-heading">30-day fuel outlook</h2>
+                                    <p class="panel-subtitle">A transparent projection from your saved purchase history</p>
+                                </div>
+                                <span class="panel-unit">HISTORICAL BASELINE</span>
+                            </div>
+                            <div class="forecast-metrics">
+                                <div><span>Projected fuel</span><strong id="forecast-litres">—</strong></div>
+                                <div><span>Projected spend</span><strong id="forecast-spend">—</strong></div>
+                            </div>
+                            <p class="panel-note" id="forecast-note">Add enough purchase history to generate a forecast.</p>
+                        </section>
+                        <section class="panel" aria-labelledby="alerts-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="alerts-heading">Unusual fuel consumption</h2>
+                                    <p class="panel-subtitle">Alerts trigger at 20% above a vehicle's prior full-tank average</p>
+                                </div>
+                            </div>
+                            <ul class="review-list" id="consumption-alert-list">
+                                <li class="review-row"><span class="review-reason">Checking saved efficiency history…</span></li>
+                            </ul>
+                            <p class="panel-note">Alerts require at least two previous measured intervals and a current full-tank interval.</p>
+                        </section>
+                    </div>
+
+                    <section class="panel" aria-labelledby="activity-heading">
+                        <div class="panel-header">
+                            <div>
+                                <h2 class="panel-title" id="activity-heading">Recent fuel purchases</h2>
+                                <p class="panel-subtitle">Latest saved transactions matching the selected filters</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Purchase date</th>
+                                        <th scope="col">Vehicle</th>
+                                        <th scope="col">Driver</th>
+                                        <th scope="col" class="numeric">Volume</th>
+                                        <th scope="col" class="numeric">Amount (<span id="activity-currency">—</span>)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activity-list">
+                                    <tr><td class="empty-cell" colspan="5">Loading records…</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="view" id="vehicles-view" aria-labelledby="vehicles-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fleet operations</p>
+                            <h1 id="vehicles-title">Vehicles</h1>
+                            <p class="page-description">Register vehicles and keep their company fleet details in one place.</p>
+                        </div>
+                    </div>
+                    <p class="connection-message" id="vehicles-error" role="alert" hidden></p>
+                    <div class="module-layout">
+                        <form class="form-panel" id="vehicle-form">
+                            <h2 id="vehicle-form-heading">Register vehicle</h2>
+                            <div class="form-fields">
+                                <div class="form-field">
+                                    <label for="vehicle-registration">Registration number</label>
+                                    <input id="vehicle-registration" name="registration" maxlength="24" required autocomplete="off">
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-make">Make</label>
+                                    <input id="vehicle-make" name="make" maxlength="80" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-model">Model</label>
+                                    <input id="vehicle-model" name="model" maxlength="80" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-year">Manufacturing year</label>
+                                    <input id="vehicle-year" name="manufacturing_year" type="number" min="1950" max="2100" inputmode="numeric">
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-fuel-type">Fuel type</label>
+                                    <select id="vehicle-fuel-type" name="fuel_type">
+                                        <option>Diesel</option>
+                                        <option>Petrol</option>
+                                        <option>Hybrid</option>
+                                        <option>Electric</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-driver">Assigned driver</label>
+                                    <select id="vehicle-driver" name="assigned_driver_id">
+                                        <option value="">No assigned driver</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="vehicle-status">Status</label>
+                                    <select id="vehicle-status" name="status">
+                                        <option>Active</option>
+                                        <option>In service</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="button button-primary" id="save-vehicle" type="submit">Save vehicle</button>
+                                <button class="button button-secondary" id="cancel-vehicle-edit" type="button" hidden>Cancel edit</button>
+                            </div>
+                            <p class="form-error" id="vehicle-error-message" role="alert" aria-live="polite"></p>
+                            <p class="form-success" id="vehicle-success" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <section class="panel" aria-labelledby="vehicle-list-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="vehicle-list-heading">Company vehicles</h2>
+                                    <p class="panel-subtitle">Registered to this local company account.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Registration</th>
+                                            <th scope="col">Vehicle</th>
+                                            <th scope="col">Fuel</th>
+                                            <th scope="col">Driver</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="vehicle-list">
+                                        <tr><td class="empty-cell" colspan="6">Loading vehicles…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view" id="drivers-view" aria-labelledby="drivers-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fleet operations</p>
+                            <h1 id="drivers-title">Drivers</h1>
+                            <p class="page-description">Maintain driver contacts and assign active drivers to vehicles and trips.</p>
+                        </div>
+                    </div>
+                    <p class="connection-message" id="drivers-error" role="alert" hidden></p>
+                    <div class="module-layout">
+                        <form class="form-panel" id="driver-form">
+                            <h2 id="driver-form-heading">Add driver</h2>
+                            <div class="form-fields">
+                                <div class="form-field">
+                                    <label for="driver-name">Full name</label>
+                                    <input id="driver-name" name="full_name" maxlength="120" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="driver-email">Email</label>
+                                    <input id="driver-email" name="email" type="email" maxlength="254">
+                                </div>
+                                <div class="form-field">
+                                    <label for="driver-phone">Phone</label>
+                                    <input id="driver-phone" name="phone" type="tel" maxlength="40">
+                                </div>
+                                <div class="form-field">
+                                    <label for="driver-license">Licence number</label>
+                                    <input id="driver-license" name="license_number" maxlength="64">
+                                </div>
+                                <div class="form-field">
+                                    <label for="driver-status">Status</label>
+                                    <select id="driver-status" name="status">
+                                        <option>Active</option>
+                                        <option>Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="button button-primary" id="save-driver" type="submit">Save driver</button>
+                                <button class="button button-secondary" id="cancel-driver-edit" type="button" hidden>Cancel edit</button>
+                            </div>
+                            <p class="form-error" id="driver-error-message" role="alert" aria-live="polite"></p>
+                            <p class="form-success" id="driver-success" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <section class="panel" aria-labelledby="driver-list-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="driver-list-heading">Fleet drivers</h2>
+                                    <p class="panel-subtitle">Driver records in your private workspace.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Driver</th>
+                                            <th scope="col">Contact</th>
+                                            <th scope="col">Licence</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="driver-list">
+                                        <tr><td class="empty-cell" colspan="5">Loading drivers…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view" id="trips-view" aria-labelledby="trips-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fleet operations</p>
+                            <h1 id="trips-title">Trips</h1>
+                            <p class="page-description">Log journeys and see distance travelled by vehicle, driver and month.</p>
+                        </div>
+                    </div>
+                    <p class="connection-message" id="trips-error" role="alert" hidden></p>
+                    <div class="module-layout">
+                        <form class="form-panel" id="trip-form">
+                            <h2>Record a journey</h2>
+                            <div class="form-fields">
+                                <div class="form-field">
+                                    <label for="trip-vehicle">Vehicle</label>
+                                    <select id="trip-vehicle" name="vehicle_id" required>
+                                        <option value="">Register a vehicle first</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-driver">Driver</label>
+                                    <select id="trip-driver" name="driver_id">
+                                        <option value="">No driver assigned</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-started-at">Trip date and time</label>
+                                    <input id="trip-started-at" name="started_at" type="datetime-local" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-origin">Starting location</label>
+                                    <input id="trip-origin" name="origin" maxlength="160" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-destination">Destination</label>
+                                    <input id="trip-destination" name="destination" maxlength="160" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-distance">Distance (km)</label>
+                                    <input id="trip-distance" name="distance_km" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="trip-purpose">Purpose (optional)</label>
+                                    <input id="trip-purpose" name="purpose" maxlength="240">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="button button-primary" id="save-trip" type="submit">Save trip</button>
+                            </div>
+                            <p class="form-error" id="trip-error-message" role="alert" aria-live="polite"></p>
+                            <p class="form-success" id="trip-success" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <section class="panel" aria-labelledby="trip-list-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="trip-list-heading">Recent trips</h2>
+                                    <p class="panel-subtitle">Latest saved journeys from the last 12 months.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Vehicle / driver</th>
+                                            <th scope="col">Route</th>
+                                            <th scope="col" class="numeric">Distance</th>
+                                            <th scope="col">Purpose</th>
+                                            <th scope="col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="trip-list">
+                                        <tr><td class="empty-cell" colspan="6">Loading trips…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view" id="fuel-view" aria-labelledby="fuel-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fleet operations</p>
+                            <h1 id="fuel-title">Fuel records</h1>
+                            <p class="page-description">Save purchases with odometer readings for transparent fuel tracking.</p>
+                        </div>
+                        <p class="data-notice" id="fuel-currency-note">Amounts use the company currency.</p>
+                    </div>
+                    <p class="connection-message" id="fuel-error" role="alert" hidden></p>
+                    <div class="module-layout">
+                        <form class="form-panel" id="purchase-form">
+                            <h2>Record purchase</h2>
+                            <div class="form-fields">
+                                <div class="form-field">
+                                    <label for="purchase-vehicle">Vehicle</label>
+                                    <select id="purchase-vehicle" name="vehicle_id" required>
+                                        <option value="">Register a vehicle first</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-date">Purchase date and time</label>
+                                    <input id="purchase-date" name="purchased_at" type="datetime-local" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-litres">Litres purchased</label>
+                                    <input id="purchase-litres" name="litres" type="number" min="0.001" step="0.001" required inputmode="decimal">
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-price">Price per litre (<span id="purchase-currency">UGX</span>)</label>
+                                    <input id="purchase-price" name="unit_price" type="number" min="0" step="0.0001" required inputmode="decimal">
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-odometer">Odometer (km)</label>
+                                    <input id="purchase-odometer" name="odometer_km" type="number" min="0" step="0.01" required inputmode="decimal">
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-station">Fuel station</label>
+                                    <input id="purchase-station" name="station" maxlength="120">
+                                </div>
+                                <div class="form-field">
+                                    <label for="purchase-driver">Driver</label>
+                                    <select id="purchase-driver" name="driver_id">
+                                        <option value="">Use the vehicle's assigned driver</option>
+                                    </select>
+                                </div>
+                                <div class="form-field check-field">
+                                    <label for="purchase-full-tank">Tank filled completely</label>
+                                    <input id="purchase-full-tank" name="is_full_tank" type="checkbox">
+                                    <span class="field-help">Efficiency is calculated only between full-tank readings.</span>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="button button-primary" id="save-purchase" type="submit">Save purchase</button>
+                            </div>
+                            <p class="form-error" id="purchase-error-message" role="alert" aria-live="polite"></p>
+                            <p class="form-success" id="purchase-success" role="status" aria-live="polite"></p>
+                        </form>
+
+                        <section class="panel" aria-labelledby="purchase-list-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="purchase-list-heading">Purchase history</h2>
+                                    <p class="panel-subtitle">Most recent saved fuel purchases.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Vehicle</th>
+                                            <th scope="col" class="numeric">Litres</th>
+                                            <th scope="col" class="numeric">Total</th>
+                                            <th scope="col" class="numeric">Odometer</th>
+                                            <th scope="col" class="numeric">Efficiency</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="purchase-history">
+                                        <tr><td class="empty-cell" colspan="6">Loading purchases…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view" id="analytics-view" aria-labelledby="analytics-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fleet insights</p>
+                            <h1 id="analytics-title">Analytics</h1>
+                            <p class="page-description">Explore saved fuel activity and trip distance over time.</p>
+                        </div>
+                    </div>
+                    <div class="filters" aria-label="Analytics filters">
+                        <div class="filter-field">
+                            <label for="analytics-period-filter">Reporting period</label>
+                            <select id="analytics-period-filter">
+                                <option value="30">Last 30 days</option>
+                                <option value="90" selected>Last 90 days</option>
+                                <option value="365">Last 12 months</option>
+                            </select>
+                        </div>
+                        <p class="filter-summary" id="analytics-summary">Loading analytics…</p>
+                    </div>
+                    <p class="connection-message" id="analytics-error" role="alert" hidden></p>
+                    <div class="stat-grid analytics-stat-grid">
+                        <article class="stat-card">
+                            <span class="stat-label">Trips logged</span>
+                            <div class="stat-value" id="analytics-trip-total">—</div>
+                            <p class="stat-foot" id="analytics-distance-total">Selected period</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Fuel purchased</span>
+                            <div class="stat-value" id="analytics-fuel-total">—</div>
+                            <p class="stat-foot">Selected period</p>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Fuel spend</span>
+                            <div class="stat-value" id="analytics-spend-total">—</div>
+                            <p class="stat-foot" id="analytics-currency">Company currency</p>
+                        </article>
+                    </div>
+                    <div class="dashboard-grid">
+                        <section class="panel" aria-labelledby="analytics-fuel-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="analytics-fuel-heading">Fuel purchased by month</h2>
+                                    <p class="panel-subtitle">Volume from saved purchase records</p>
+                                </div>
+                                <span class="panel-unit">Litres</span>
+                            </div>
+                            <div class="chart-area" id="analytics-fuel-chart" role="img" aria-label="Monthly fuel purchased"></div>
+                        </section>
+                        <section class="panel" aria-labelledby="analytics-trips-heading">
+                            <div class="panel-header">
+                                <div>
+                                    <h2 class="panel-title" id="analytics-trips-heading">Trip distance by month</h2>
+                                    <p class="panel-subtitle">Distance from saved journey records</p>
+                                </div>
+                                <span class="panel-unit">Kilometres</span>
+                            </div>
+                            <div class="chart-area" id="analytics-trips-chart" role="img" aria-label="Monthly trip distance"></div>
+                        </section>
+                    </div>
+                    <p class="panel-note">Charts update from your selected date range. Only saved fleet records are included.</p>
+                </section>
+
+                <section class="view" id="calculator-view" aria-labelledby="calculator-title" hidden>
+                    <div class="page-heading">
+                        <div>
+                            <p class="page-kicker">Fuel tools</p>
+                            <h1 id="calculator-title">Fuel consumption calculator</h1>
+                            <p class="page-description">Estimate trip efficiency and cost from distance and fuel used.</p>
+                        </div>
+                        <p class="data-notice">This calculation is not saved to fleet records.</p>
+                    </div>
+                    <div class="calculator-layout">
+                        <form class="form-panel" id="fuel-form">
+                            <h2>Your trip</h2>
+                            <div class="form-fields">
+                                <div class="form-field">
+                                    <label for="units">Measurement units</label>
+                                    <select id="units" name="units">
+                                        <option value="metric">Metric (kilometres and litres)</option>
+                                        <option value="us">US customary (miles and US gallons)</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="distance">Distance travelled (<span id="distance-unit">km</span>)</label>
+                                    <input id="distance" name="distance" type="number" min="0.01" step="any" placeholder="e.g. 420" required inputmode="decimal">
+                                </div>
+                                <div class="form-field">
+                                    <label for="fuel">Fuel used (<span id="fuel-unit">L</span>)</label>
+                                    <input id="fuel" name="fuel" type="number" min="0.01" step="any" placeholder="e.g. 35" required inputmode="decimal">
+                                </div>
+                                <div class="form-field">
+                                    <label for="price">Fuel price per <span id="price-unit">litre</span></label>
+                                    <input id="price" name="price" type="number" min="0" step="any" placeholder="Optional — local currency" inputmode="decimal">
+                                    <span class="field-help">Optional. Cost uses the same currency as the price you enter.</span>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="button button-primary" type="submit">Calculate</button>
+                                <button class="button button-secondary" type="reset">Reset</button>
+                            </div>
+                            <p class="form-error" id="calculator-error" role="alert" aria-live="polite"></p>
+                        </form>
+                        <section class="calculator-results" aria-labelledby="calculator-results-heading" aria-live="polite">
+                            <h2 id="calculator-results-heading">Results</h2>
+                            <div class="result-card">
+                                <span class="result-label" id="primary-label">Fuel consumption</span>
+                                <output class="result-value"><span id="primary-number">—</span> <span class="result-unit" id="primary-unit"></span></output>
+                            </div>
+                            <div class="result-card">
+                                <span class="result-label" id="secondary-label">Fuel efficiency</span>
+                                <output class="result-value"><span id="secondary-number">—</span> <span class="result-unit" id="secondary-unit"></span></output>
+                            </div>
+                            <div class="result-card">
+                                <span class="result-label">Trip fuel cost</span>
+                                <output class="result-value" id="cost-result">—</output>
+                            </div>
+                            <p class="calculator-note" id="calculator-note">Enter positive distance and fuel amounts. Actual economy can vary with road, weather and driving conditions.</p>
+                        </section>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
